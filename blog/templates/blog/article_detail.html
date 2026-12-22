@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Статья{% endblock %}
+{% load my_tags %}
+{% block content %}
+<div class="container">
+    <div class="row text-center">
+        <div class="col-3">
+                    <div class="card" style="width: 18rem;">
+                  <img src="{{ object.preview | media_filter }}" class="card-img-top" alt="Фотография">
+                  <div class="card-body">
+                    <h4 class="card-title">{{ object.title_article }}</h4>
+                    <p class="card-text">{{ object.content }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <a class="btn btn-primary" href="{% url 'blog:article_update' object.pk %}" role="button">Редактировать</a>
+                            <a class="btn btn-primary" href="{% url 'blog:article_delete' object.pk %}" role="button">Удалить</a>
+                        </div>
+                    </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
