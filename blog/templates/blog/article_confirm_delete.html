@@ -1,0 +1,20 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Создание статьи{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <p class="card-text">Действительно хотите удалить статью "{{ object.title_article }}"?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                    <a href="{% url 'blog:article_list' %}" class="btn btn-primary">Назад</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
